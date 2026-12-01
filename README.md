@@ -99,6 +99,6 @@ This is going to be updated once I finalize the wiring, but a teaser as of right
 
 [To be continued]. If ANY of the steps above return an error or an issue in setup, you may contact me at chaitanyag2612@gmail.com for support.
 
-[Scroll back up.](/README.md)
+[Scroll back up.](#the-spider-crab-and-mast-cam)
 
 [Onto the next tutorial!](/docs/printing.md)

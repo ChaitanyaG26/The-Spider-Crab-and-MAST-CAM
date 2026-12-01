@@ -95,4 +95,10 @@ This is going to be updated once I finalize the wiring, but a teaser as of right
 <img width="480" height="640" alt="image" src="https://github.com/user-attachments/assets/c68d8676-f866-45e5-9037-127745b9bcf2" />
 
 ## [Assembly Instructions](docs/assembly.md)
-[To be created].
+<img width="692" height="922" alt="image" src="https://github.com/user-attachments/assets/c7af323b-f195-42d2-9a4e-bb1ce5a32037" />
+
+[To be continued]. If ANY of the steps above return an error or an issue in setup, you may contact me at chaitanyag2612@gmail.com for support.
+
+[Scroll back up.](/README.md)
+
+[Onto the next tutorial!](/docs/printing.md)

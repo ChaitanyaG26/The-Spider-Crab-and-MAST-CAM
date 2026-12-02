@@ -5,7 +5,7 @@ A rover (rough "Perserverance-replica") equipped with rocker bogie (with a diffe
 - [The Spider-Crab and MAST-CAM](#the-spider-crab-and-mast-cam)
 - [Table of Contents](#table-of-contents)
 - [Hack-Club Required Q&A](#hack-club-required-qa)
-- [Full Assembly Screenshots](#full-assembly-screenshots)
+- [Full Assembly](#full-assembly)
 - [BOM](#bom)
 - [Printing Instructions](/docs/printing.md)
 - [Setting Up The Pi](/docs/electronics-setup.md)
@@ -17,7 +17,8 @@ So, let's see:
 1. What is this? This is designed to be a hyper-mobile rover that is capable of autonomous driving, pathfinding (because it is combined with a GPS), and providing camera footage. I hope that I will be able to modify it for usage out of one of two scenarios: 1. hopefully rescue missions on debris/unstable territory (since the rover is pretty lightweight, weighing in at just about 4.5 kgs, and is theoretically capable of some crazy feats as long as the net tractive force is stable), or 2. conducting BAER assessment (providing photos to researchers about theoretically dangerous territories subject to wildfires). If the rover lacks mobility in practice, I will probably move towards the latter concept, in which case I have plans of adding six "sample"-collecting add-ons to be attached to each wheel.
 2. Why did I build this? Well, I've always been interested in Aerospace, and I've always thought the Perserverance rover was magical. I'm part of a drone team, and since we just built a drone that was not much unlike Ingenuity, I wondered if I could "complete" the duo here on Earth entirely from my own vision. This rover is the result of that work. I've gone through four separate unique versions of this rover (and even more "micro-versions" where I had to redesign parts inside each version to keep up with out-of-stock products and so on), but the hope is that this final rover will be just as mobile as the rover on Mars, MUCH faster (hopefully going at a mile an hour), WAY less power efficient (but to be fair, I don't exactly have the greatest parts at my disposal), and a final cost JUST under $1000 (so it's affordable), and accessible (meaning it is COMPLETELY idiot-proof -- I should be a good test subject for this, since I have not dealt with PCB design in the LEAST --, and has NO soldering/pcbs involved).
 
-## Full Assembly Screenshots
+## Full Assembly
+### Screenshots:
 Okay, before we get started, let's get a few hero renders out of the way.
 <img width="1160" height="734" alt="image" src="https://github.com/user-attachments/assets/6676c012-a744-4464-b192-14bec569b187" />
 <img width="1209" height="728" alt="image" src="https://github.com/user-attachments/assets/54e44a33-d582-49d8-9911-47fb82f72d3f" />
@@ -26,7 +27,13 @@ Okay, before we get started, let's get a few hero renders out of the way.
 <img width="900" height="641" alt="image" src="https://github.com/user-attachments/assets/5e02f464-8cb5-4562-817a-8b53bcaf70d9" />
 <img width="811" height="653" alt="image" src="https://github.com/user-attachments/assets/907d392b-3f84-469b-9ffb-63fdbcba52d7" />
 
-Eventually, when I build this, I should be able to attach a few "normal" photos of how it'll look. [You may find the final assembly here.](https://cad.onshape.com/documents/4276ee27674d5cd4437829d8/w/b68ed14a30814a824c43fb7e/e/30365733099079a1b69868d1?renderMode=0&uiState=6a78f4664b6102bbb3720076)
+[You may find the final assembly here.](https://cad.onshape.com/documents/4276ee27674d5cd4437829d8/w/b68ed14a30814a824c43fb7e/e/30365733099079a1b69868d1?renderMode=0&uiState=6a78f4664b6102bbb3720076)
+
+### IRL:
+<img width="692" height="922" alt="image" src="https://github.com/user-attachments/assets/04de5a75-e204-4b6f-b3b3-4e5b014c20b3" />
+<img width="958" height="718" alt="image" src="https://github.com/user-attachments/assets/85cbbd08-26fb-4de1-94d9-610d2adb584a" />
+<img width="692" height="922" alt="image" src="https://github.com/user-attachments/assets/5cf0ae87-1fed-435f-b768-670c26b604c4" />
+
 
 ## BOM
 Find the BOM above in the attached files.
@@ -84,7 +91,6 @@ Recommended additional common supplies (double-check you have these):
 ## [Printing Instructions](docs/printing.md)
 Follow the link above. A quick teaser of what is to come:
 <img width="641" height="353" alt="image" src="https://github.com/user-attachments/assets/e4380bd2-8186-4307-b9e4-c62c8aa3f1fc" />
-
 
 ## [Setting Up The Pi](docs/electronics-setup.md)
 Follow the link above. Another quick teaser:

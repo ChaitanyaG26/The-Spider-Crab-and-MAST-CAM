@@ -54,6 +54,9 @@ Photos of the print plates:
 
 Eventually, I will make a complete tutorial for how the rover will be built (step-by-step), with photos (or a video).
 
+
+[To be continued]. If ANY of the steps above return an error or an issue in setup, you may contact me at chaitanyag2612@gmail.com for support.
+
 [Go back home.](/README.md)
 
 [Onto the next tutorial!](/docs/electronics-setup.md)

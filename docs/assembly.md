@@ -290,11 +290,12 @@ After you are done, you may connect the Camera cable to the AI Camera and the Ra
 
 ## Continuing the Code:
 ### Code Creation Tool (To be added)
+***WORK ON THIS NOW***
 
 ### IN CASE THE TOOL DOESN'T WORK
 Okay, you should have run the electronics setup already (that's been linked above countless times). All we have to do now is set up what we call rover.cpp and rover_cam.py.
 
-Now, you can note that in the PROGRAMS section of this project, I do have versions of these files, but they are set with some specific inputs that are specific to MY VERSION of the Rover (think precisely something like the network the Rover defaults to, or the exact USB-C ports being used, etc). Now, I will describe how to change the code manually to set this up if the tool above doesn't function or hasn't been added yet. If THIS doesn't work either, then you may refer to my contact information at the bottom and tell me (I should be able to help); or probably just use some Artificial Intelligence (which I'm sure gets the gist of my relatively "primitive" code setup).
+Now, you can note that in the PROGRAMS section of this project, I do have versions of these files, but they are set with some specific inputs that are specific to MY VERSION of the Rover (think precisely something like the network the Rover defaults to, or the exact USB-C ports being used, etc.). Now, I will describe how to change the code manually to set this up if the tool above doesn't function or hasn't been added yet. If THIS doesn't work either, then you may refer to my contact information at the bottom and tell me (I should be able to help); or probably just use some Artificial Intelligence (which I'm sure gets the gist of my relatively "primitive" code setup).
 
 Okay, here's how the guide will work:
 - Anything `in a code block`
@@ -305,14 +306,269 @@ or like this
 should be copy/pasted into the terminal.
 - Anything described <__THING TO BE FILLED IN__> should be filled in with the appropriate detail enclosed INSIDE the brackets (ie, replace "<PI IP ADDRESS>" with something like "192.168.1.152" - which is a fake IP address but just a quick example - etc).
 
-# 1. [TO BE UPDATED TMR]
+Okay, we have two major programs that we'll work with: rover.cpp (which is in C++ and is the MAIN program) and rovercam.py (which is in Python and reads the AI Camera). You can see them in the [Programs tab](/Programs).
+
+1. Run the following code block:
+```
+sudo apt update && sudo apt full-upgrade -y
+sudo reboot
+```
+
+What this does is it updates the Pi before any code is downloaded (to make sure you don't have any defunct/legacy things that might cause problems later).
+
+2. After it reboots, you should log back in and run the following lines:
+```
+sudo apt install -y build-essential cmake git wget curl network-manager \
+  python3-picamera2 python3-numpy python3-pil imx500-all joystick gpiod
+```
+
+What this does is download all the main tools we'll be using: `build-essential` and `cmake` help "build" rover.cpp, `python3-picamera2`, `python3-numpy`, `python3-pil`, and `imx500-all` all help control the camera with `rover_cam.py` (which, although named `rovercam.py` on GitHub, will be downloaded as `rover_cam.py`). And of course, `joystick` and `gpiod` help set up the Xbox controller joystick (if you want to use it) and the GPS (our VK-162).
+
+3. After that runs, you want to run:
+```
+sudo usermod -aG gpio,input,video,dialout,render,netdev $USER
+sudo reboot
+```
+
+This simply lets the Pi have access to the GPIO pins (for the ultrasonic sensors), the controller (consider the joystick OR the website), the controller, the camera, and the serial ports.
+
+4. After that runs, and you reboot (log back in), run:
+```
+R=~/SCServo_Linux_220329/SCServo_Linux/examples/SMS_STS/rover
+mkdir -p $R
+cd $R
+wget https://raw.githubusercontent.com/yhirose/cpp-httplib/v0.60.1/httplib.h
+```
+
+This lets us download the SCSServo_Linux file library the Feetech STS3215 servos need to function. It will give us the framework which allows `rover.cpp` to function.
+
+5. After that runs, make sure you run:
+```
+wget -O $R/rover.cpp https://raw.githubusercontent.com/ChaitanyaG26/The-Spider-Crab-and-MAST-CAM/main/Programs/rover.cpp
+wget -O $R/rover_cam.py https://raw.githubusercontent.com/ChaitanyaG26/The-Spider-Crab-and-MAST-CAM/main/Programs/rovercam.py
+```
+
+This downloads the files `rover.cpp` and `rover_cam.py` (as mentioned above, technically `rovercam.py` on GitHub but labeled as the former after downloading) in the appropriate manner (to the appropriate location).
+
+6. Run `ls $R`: you should see all three files (`httplib.h`, `rover.cpp`, and `rover_cam.py`) here.
+
+```
+This lets you see all the files in your Pi's HOME directory.
+```
+
+7. Okay, now run the following:
+```
+cd ~/SCServo_Linux_220329/SCServo_Linux
+cmake . && make SCServo
+cd $R
+cp ../WritePos/CMakeLists.txt .
+sed -i 's/WritePos/rover/g' CMakeLists.txt
+cmake -DCMAKE_BUILD_TYPE=Release .
+make
+```
+
+This, effectively makes the `rover.cpp` file. It states, if it works, `[100%] Build target rover` so when you run `ls $R` afterwards, you can see the program `rover`. This should let you continue to the next step. If this does NOT happen, and the terminal throws an error:
+1. If it throws the `httplib.h: NO such file or directory`, you either do not have the httplib.h file in the right place (it should be in the same folder as `rover.cpp`) or you did not download it. You can move the file (drag and drop) from the file manager if necessary here.
+2. If you get an error about `std::thread` or `reference to pthread` you want to run `cmake -DCMAKE_CXX_FLAGS="-pthread" -DCMAKE_BUILD_TYPE=Release .` and then run the `make` command again.
+***IF YOU EVER CHANGE ROVER.CPP, YOU MUST RUN `cd $R && make.` Be careful to run `sudo systemctl restart rover` after if you set up `rover` as a service.
+
+8. Now, you want to run:
+```
+wget -O $R/imx500_network_yolo11n_pp.rpk https://raw.githubusercontent.com/ChaitanyaG26/The-Spider-Crab-and-MAST-CAM/main/Programs/imx500_network_yolo11n_pp.rpk
+```
+
+This downloads the YOLO11n (the 11 nano model) from my GitHub onto your Pi; this will be used for object detection (and it is trained on COCO, which is very nice!)
+
+
+9. Make sure the sonar (the ultrasonic sensors) are working. Run:
+```
+cd $R
+./rover --sonar-test
+```
+
+10. Unplug the GPS. Plug in the servo adapter. Run `ls -l /dev/serial/by-id/`
+
+This should let you see a really long "ID" (name): look at the really long name that has either `1a86` or `QinHeng` on it. Make sure to copy down the entire servo adapter path (something like `/dev/serial/by-id/usb-1a86_USB_Single_Serial_XXXXXXXXXX-if00`).
+
+If you want to, you can also check that all the servos are functioning and properly attached:
+```
+cd ~/SCServo_Linux_220329/SCServo_Linux/examples/SMS_STS
+mkdir -p ScanID
+wget -O ScanID/ScanID.cpp https://raw.githubusercontent.com/ChaitanyaG26/The-Spider-Crab-and-MAST-CAM/main/Programs/ScanID.cpp
+cp WritePos/CMakeLists.txt ScanID/
+cd ScanID && sed -i 's/WritePos/ScanID/g' CMakeLists.txt
+cmake . && make
+./ScanID <YOUR_SERVO_ADAPTER_FROM_ABOVE_HERE>
+```
+
+Make sure to change <YOUR_SERVO_ADAPTER_FROM_ABOVE_HERE> to the servo adapter directory (full ID) you got from above.
+
+11. Now, you'll set up your home network. Run:
+```
+sudo nmcli device wifi connect "<YOUR_WIFI_NAME_IN_QUOTES>" password "<YOUR_PASSWORD_IN_QUOTES">
+nmcli -t -f NAME,TYPE connection show
+```
+
+Make your home network is private and DOES NOT HAVE A LOGIN PAGE: a normal home network is necessary for this step.
+
+12. Now, you want to set up the Pi's hotspot!
+Run `sudo raspi-config`, find "Localization Options" and then "WLAN Country". Set it to be the country you are in. This is a required step if you need to make a hotspot.
+
+Then, run:
+```
+sudo nmcli connection add type wifi ifname wlan0 con-name RoverNet autoconnect no ssid RoverNet \
+  802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method shared \
+  wifi-sec.key-mgmt wpa-psk wifi-sec.psk "<YOUR_HOTSPOT_PASSWORD_IN_QUOTES>"
+```
+
+Make sure you change <YOUR_HOTSPOT_PASSWORD_IN_QUOTES> to the password you want to set for your hotspot (which will be named "RoverNet").
+
+13. Set up a password for the website. Run:
+```
+sudo mkdir -p /etc/rover
+echo '<YOUR_WEB_PASSWORD_IN_SINGLE_QUOTES>' | sudo tee /etc/rover/password > /dev/null
+sudo chown root:$USER /etc/rover/password
+sudo chmod 640 /etc/rover/password
+```
+
+Make sure you change <YOUR_WEB_PASSWORD_IN_SINGLE_QUOTES> to the password you want to use for your website (to prevent anybody who DOESN'T KNOW THE WEBSITE from accessing it). When prompted, type in *whatever* username you want (only the password matters).
+
+Then, run:
+```
+sudo tee /etc/polkit-1/rules.d/50-rover-nm.rules > /dev/null <<RULE
+polkit.addRule(function(action, subject) {
+    if (action.id.indexOf("org.freedesktop.NetworkManager.") == 0 && subject.user == "$(id -un)") {
+        return polkit.Result.YES;
+    }
+});
+RULE
+sudo nmcli connection modify RoverNet connection.autoconnect no
+```
+
+14. Now, you want to actually test the build (make sure the wheels are off the ground so the rover does not move). Recall the <YOUR_SERVO_ADAPTER_FROM_ABOVE_HERE> from Step 10. Use it in the following line, and run it in the command terminal:
+```
+sudo systemctl stop rover 2>/dev/null
+cd $R
+./rover <YOUR_SERVO_ADAPTER_FROM_ABOVE_HERE> --iface wlan0 --hotspot RoverNet --yolo-model $R/imx500_network_yolo11n_pp.rpk --yolo-threshold 0.4
+```
+
+You should see something like the following output:
+```
+[init] IDs 1-6 : wheel mode OK
+[init] IDs 7-12: position mode OK
+[init] zero saved (steer 7-10, tilt, pan): ...
+[sonar] using /dev/gpiochip0 ...
+Rover web control is running (no internet needed)
+   Control + video : http://10.42.0.1:8080/
+```
+
+You want to connect your phone to the wifi RoverNet connects to, and then go to the website it returns (in this case, I would type in `http://10.42.0.1:8080/`). Make sure the controls on that page work (move the servos with the rover in the air).
+
+When you want to end the test, simply write Ctrl + C in the terminal. This should move every servo to the initial position and return `[exit] steering and camera returned to zero`.
+
+15. Run the following to start making the Rover service (which starts the rover on BOOT - when the Pi gets power - and handles a few more nice things for us without requiring the use of SSH):
+```
+ME=$(id -un)
+R=~/SCServo_Linux_220329/SCServo_Linux/examples/SMS_STS/rover
+SERIAL=<YOUR_SERVO_ADAPTER_FROM_ABOVE_HERE>
+HOME_CONN=<YOUR_WIFI_NAME_IN_QUOTES>
+HOTSPOT="RoverNet"
+```
+
+Then run:
+```
+EXTRAS=""
+ENVLINE=""
+```
+
+Then run:
+```
+EXTRA="$EXTRA --yolo-model $R/imx500_network_yolo11n_pp.rpk --yolo-threshold 0.4"
+mkdir -p ~/rover-recordings
+ENVLINE="Environment=ROVER_RECORD_DIR=$HOME/rover-recordings"
+```
+
+Then run:
+```
+sudo tee /etc/systemd/system/rover.service > /dev/null <<UNITFILE
+[Unit]
+Description=Rover controller (web + autonomy)
+After=NetworkManager.service gpsd.service bluetooth.target
+Wants=NetworkManager.service gpsd.service bluetooth.target
+StartLimitIntervalSec=0
+
+[Service]
+User=$ME
+SupplementaryGroups=gpio input video dialout render netdev
+WorkingDirectory=$R
+$ENVLINE
+ExecStart=$R/rover $SERIAL --iface wlan0 --home "$HOME_CONN" --hotspot "$HOTSPOT" --password-file /etc/rover/password$EXTRA
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=8
+
+[Install]
+WantedBy=multi-user.target
+UNITFILE
+```
+
+Then run:
+```
+grep ExecStart /etc/systemd/system/rover.service
+sudo systemctl daemon-reload
+sudo systemctl enable rover
+```
+
+Now, know the following commands in case something goes awry:
+1. `journalctl -u rover -f` returns a live log of the rover, which you can stop with "Ctrl+C"
+2. `sudo systemctl restart rover` if you rebuild rover, you must use this
+3. `sudo systemctl stop rover` if you ever need to stop the rover immediately
+4. `sudo systemctl disable --now rover` if you ever want to stop having rover run at boot
+
+16. Now, we want to set up the rover to drive OUTSIDE of the local network. Run:
+```
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+```
+
+Now, log into your Tailscale account. Go to your admin page (login.tailscale.com), turn on HTTPS certificates in DNS settings, and allow **Funnel.** Turn off key expiry (three dots), and then run on the Pi's command terminal:
+```
+sudo tailscale funnel --bg 8080
+tailscale funnel status
+```
+
+This should return your public address: something like "https://<PI_NAME>.<YOUR_TAILNET>.ts.net" which can be accessed from any device with the web password.
+
+17. Dealing with the Pi's video streaming:
+```
+sudo apt install -y ffmpeg
+ffmpeg -f image2pipe -framerate 10 -c:v mjpeg -i ~/rover-recordings/<FILE-NAME>.mjpg -c:v libx264 -pix_fmt yuv420p ~/rover-video.mp4
+```
+
+The frames are saved at a certain quality, keeping the three newest videos as MJPGs. MJPG files are really cool (collections of JPGs, hence the name *M*otion JPG) but are very annoying to work with. Run the aforementioned code, with the file name of the mjpg you want to convert to an mp4, as appropriate.
+
+18. Look over the following changes you can make:
+The rover can be altered to have more things happen on boot. Run `sudo systemctl edit --full rover` and change the `ExecStart=` line to include the lines you want to add. Then, run `sudo systemctl restart rover`.
+
+1. `--no-pad` removes the Xbox controller as a possible input source
+2. `--no-web` removes the website as a possible input source (and as a broadcast
+3. `--no-auto` removes the GPS/ultrasonic sensor/autonomous capabilities of the rover
+4. `--port N` streams to a different web port N instead of 8080
+5. `--yolo-threshold N` sets the confidence threshold for the model to draw a box
+6. `--res WxH` sets a WxH-sized image for home/Tailscale
+7. `--hq-fps N` sets the frame rate for home/Tailscale
+8. `--hq-quality N` sets the output feed's quality
+9. `--no-hq` always defaults to the low-quality/small image (even when at home)
+10. `--link-timeout SECONDS` determines the amount of time until the autonomous driving stops without the page checking back on its condition (note that 10 is the default SECONDS; 0 would turn this off completely)
+11. `--home-retry SECONDS` determines the period of time that elapses while being on the hotspot since the last check to connect back to the home WiFi (if the web app is NOT in use, since reconnecting would turn the webstream off temporarily).
 
 ## In Case The Rover Breaks:
 Now, in my case, the rover actually had its central shafts (the ones that mediate the connection between the chassis and the rocker-bogie) broken after the backflipping/rolling down a hill incident (don't worry, the wiring remained intact). This was a relatively basic fix (it only costs like 10-15 grams of filament to reprint the central shafts), and the key feature of the damage was that the chassis "broke" (ie, the shaft for the differential bar of the chassis broke).
 
 Now, the way this works is, you can simply get some large screw (there isn't really a need for a nut), a drill (I used a titanium drill bit, which worked incredibly well, although I assume this was probably slightly overkill), and drill a hole; then screw the screw in.
 
-Put on a bit of Plumber's tape to properly rigidly bind the ball bearing to the screw, and all of a sudden, you have your differential bar dilemma fixed!
+Put on a bit of Plumber's tape to properly and rigidly bind the ball bearing to the screw, and all of a sudden, you have your differential bar dilemma fixed!
 
 <img width="692" height="922" alt="image" src="https://github.com/user-attachments/assets/e1cfb18a-fcda-4a51-87cb-7221689377b2" />
 

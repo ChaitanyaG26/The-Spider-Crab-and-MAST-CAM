@@ -1,1 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rover setup</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#fff;color:#000;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
+main{max-width:860px;margin:0 auto;display:grid;gap:12px}
+h1{font-size:16px;margin:0 0 4px}
+.box{border:1px solid #000;background:#f2f2f2;padding:10px}
+.box h2{font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+label{display:block;font-size:12px;color:#444}
+input[type=text],input[type=number],select{width:100%;margin-top:2px;padding:5px;border:1px solid #000;background:#fff;font:inherit;border-radius:0}
+.chk{display:flex;gap:6px;align-items:center;color:#000;margin:4px 0}
+button,.btn{border:1px solid #000;background:#000;color:#fff;padding:7px 12px;font:inherit;cursor:pointer;border-radius:0;text-decoration:none;display:inline-block}
+button.w,.btn.w{background:#fff;color:#000}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.out{background:#fff;border:1px solid #000;padding:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+ol{margin:0;padding-left:20px}
+li{margin:3px 0}
+small{color:#555}
+details summary{cursor:pointer}
+#warn{color:#000;background:#ddd;padding:6px;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Rover setup</h1>
+<div class="box"><small>Same rover, your network. Fill in the boxes, press Make files, and put the downloads on the Pi.</small></div>
 
+<div class="box"><h2>Network and camera</h2><div class="grid">
+<label>hotspot name<input id="hs" type="text" value="RoverNet"></label>
+<label>home Wi-Fi connection name<input id="hc" type="text" placeholder="blank = the Wi-Fi the Pi is on"></label>
+<label>model file (.rpk)<input id="mf" type="text" value="imx500_network_yolo11n_pp.rpk"></label>
+<label>detection threshold<input id="th" type="number" step="0.05" value="0.4"></label>
+</div>
+<div class="chk"><input id="yo" type="checkbox" checked><label for="yo" style="color:#000">use YOLO model (needs the .rpk file)</label></div>
+<div class="chk"><input id="rc" type="checkbox" checked><label for="rc" style="color:#000">record video each boot</label></div>
+<div class="chk"><input id="ts" type="checkbox"><label for="ts" style="color:#000">install Tailscale</label></div>
+</div>
+
+<div class="row"><button id="go">Make files</button><small id="st"></small></div>
+<div id="fb" class="box" style="display:none"><small>Could not load the templates. Pick the two files from the repo:</small><br>
+<input id="f1" type="file"> rover.cpp<br><input id="f2" type="file"> rover_cam.py</div>
+
+<div id="res" class="box" style="display:none"><h2>Files</h2><div id="files"></div>
+<div class="row"><button id="zip" class="w">Download all (.zip)</button></div></div>
+
+<div id="next" class="box" style="display:none"><h2>Then</h2><ol id="steps"></ol></div>
+</main>
+
+<script type="text/plain" id="tpl-setup">
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+HERE="$(pwd)"
+ME="$(id -un)"
+SCS="$HOME/SCServo_Linux_220329/SCServo_Linux"
+R="$SCS/examples/SMS_STS/rover"
+HOTSPOT=@HOTSPOT@
+HOME_CONN=@HOME_CONN@
+YOLO=@YOLO@
+MODEL=@MODEL@
+THR=@THR@
+RECORD=@RECORD@
+TAILSCALE=@TAILSCALE@
+
+[ "$EUID" -ne 0 ] || { echo "Run as your normal user, not with sudo. It asks for sudo itself."; exit 1; }
+[ -f rover.cpp ] && [ -f rover_cam.py ] || { echo "rover.cpp and rover_cam.py must be next to setup.sh"; exit 1; }
+[ -d "$SCS/examples/SMS_STS/WritePos" ] || { echo "Servo library not found at $SCS. Do the servo setup first."; exit 1; }
+
+echo "== 1/7 packages and permissions"
+sudo apt update
+sudo apt install -y build-essential cmake git wget curl network-manager python3-picamera2 python3-numpy python3-pil imx500-all joystick gpiod
+for g in gpio input video dialout render netdev; do getent group $g >/dev/null && sudo usermod -aG $g "$ME" || true; done
+
+echo "== 2/7 build"
+sudo systemctl stop rover 2>/dev/null || true
+mkdir -p "$R"
+cp rover.cpp rover_cam.py "$R"/
+mkdir -p "$R/old"
+for f in "$R"/*.cpp; do [ "$(basename "$f")" = rover.cpp ] || mv "$f" "$R/old/"; done
+[ -f "$R/httplib.h" ] || wget -O "$R/httplib.h" https://raw.githubusercontent.com/yhirose/cpp-httplib/v0.60.1/httplib.h
+if [ "$YOLO" = 1 ]; then
+  if [ -f "$HERE/$MODEL" ]; then cp "$HERE/$MODEL" "$R/"; else echo "WARNING: $MODEL is not next to setup.sh. Copy it into $R yourself."; fi
+fi
+if ! find "$SCS" -maxdepth 2 -name libSCServo.a | grep -q .; then
+  echo "Building the servo library first"
+  (cd "$SCS" && cmake . && make SCServo)
+fi
+cd "$R"
+cp ../WritePos/CMakeLists.txt .
+sed -i 's/WritePos/rover/g' CMakeLists.txt
+cmake -DCMAKE_BUILD_TYPE=Release .
+make
+[ -x "$R/rover" ] || { echo "Build failed: no $R/rover"; exit 1; }
+
+echo "== 3/7 servo adapter"
+SERIAL=""
+for p in /dev/serial/by-id/*1a86* /dev/serial/by-id/*QinHeng* /dev/serial/by-id/*CH34* ; do
+  [ -e "$p" ] && { SERIAL="$p"; break; }
+done
+if [ -z "$SERIAL" ]; then
+  ls -l /dev/serial/by-id/ 2>/dev/null || true
+  read -r -p "Type the full /dev/serial/by-id/... path of the SERVO adapter (not the GPS): " SERIAL
+fi
+[ -e "$SERIAL" ] || { echo "$SERIAL does not exist"; exit 1; }
+echo "Servo adapter: $SERIAL"
+
+echo "== 4/7 Wi-Fi"
+if [ -z "$HOME_CONN" ]; then
+  HOME_CONN="$(nmcli -t -f NAME,TYPE connection show --active | awk -F: '$2=="802-11-wireless"{print $1; exit}')"
+  [ "$HOME_CONN" != "$HOTSPOT" ] || HOME_CONN=""
+fi
+if [ -z "$HOME_CONN" ]; then
+  nmcli -t -f NAME,TYPE connection show | grep wireless || true
+  read -r -p "Type the home Wi-Fi connection name from the list above: " HOME_CONN
+fi
+echo "Home connection: $HOME_CONN"
+if nmcli -t -f NAME connection show | grep -qx "$HOTSPOT"; then
+  sudo nmcli connection modify "$HOTSPOT" connection.autoconnect no
+else
+  while true; do
+    read -r -s -p "Choose a hotspot password (8+ characters): " HP; echo
+    [ "${#HP}" -ge 8 ] && break
+  done
+  sudo nmcli connection add type wifi ifname wlan0 con-name "$HOTSPOT" autoconnect no ssid "$HOTSPOT" \
+    802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method shared \
+    wifi-sec.key-mgmt wpa-psk wifi-sec.psk "$HP"
+fi
+
+echo "== 5/7 web password"
+sudo mkdir -p /etc/rover
+if [ ! -s /etc/rover/password ]; then
+  while true; do
+    read -r -s -p "Choose a web password (12+ characters): " P1; echo
+    read -r -s -p "Again: " P2; echo
+    [ "$P1" = "$P2" ] && [ "${#P1}" -ge 12 ] && break
+    echo "They differ or are too short."
+  done
+  printf '%s\n' "$P1" | sudo tee /etc/rover/password >/dev/null
+fi
+sudo chown root:"$ME" /etc/rover/password
+sudo chmod 640 /etc/rover/password
+
+echo "== 6/7 start at boot"
+sudo tee /etc/polkit-1/rules.d/50-rover-nm.rules >/dev/null <<RULE
+polkit.addRule(function(action, subject) {
+    if (action.id.indexOf("org.freedesktop.NetworkManager.") == 0 && subject.user == "$ME") {
+        return polkit.Result.YES;
+    }
+});
+RULE
+EXTRA=""
+if [ "$YOLO" = 1 ]; then EXTRA="$EXTRA --yolo-model $R/$MODEL --yolo-threshold $THR"; fi
+ENVLINE=""
+if [ "$RECORD" = 1 ]; then mkdir -p "$HOME/rover-recordings"; ENVLINE="Environment=ROVER_RECORD_DIR=$HOME/rover-recordings"; fi
+sudo tee /etc/systemd/system/rover.service >/dev/null <<UNITFILE
+[Unit]
+Description=Rover controller (web + autonomy)
+After=NetworkManager.service gpsd.service bluetooth.target
+Wants=NetworkManager.service gpsd.service bluetooth.target
+StartLimitIntervalSec=0
+
+[Service]
+User=$ME
+SupplementaryGroups=gpio input video dialout render netdev
+WorkingDirectory=$R
+$ENVLINE
+ExecStart=$R/rover $SERIAL --iface wlan0 --home "$HOME_CONN" --hotspot "$HOTSPOT" --password-file /etc/rover/password$EXTRA
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=8
+
+[Install]
+WantedBy=multi-user.target
+UNITFILE
+sudo systemctl daemon-reload
+sudo systemctl enable rover
+
+echo "== 7/7 Tailscale"
+if [ "$TAILSCALE" = 1 ]; then
+  command -v tailscale >/dev/null || curl -fsSL https://tailscale.com/install.sh | sh
+  sudo tailscale up || true
+  sudo tailscale funnel --bg 8080 || true
+else
+  echo "skipped"
+fi
+
+cat <<DONE
+
+Done. Reboot to start the rover:  sudo reboot
+Live log after that:  journalctl -u rover -f
+Straight wheels and a centered camera BEFORE it starts.
+DONE
+</script>
+
+<script>
+const $ = id => document.getElementById(id);
+let tplCpp = null, tplPy = null, outputs = [];
+const grab = url => fetch(url, {cache: 'no-cache'}).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Uint8Array(b));
+grab('rover.cpp').then(t => tplCpp = t).catch(() => {});
+grab('rovercam.py').catch(() => grab('rover_cam.py')).then(t => tplPy = t).catch(() => {});
+
+const shq = s => "'" + String(s).replace(/'/g, "'\\''") + "'";
+function makeSetup(tpl, v) {
+  return tpl.replace(/^\n/, '')
+    .replace('@HOTSPOT@', shq(v.hs)).replace('@HOME_CONN@', shq(v.hc))
+    .replace('@YOLO@', v.yo ? '1' : '0').replace('@MODEL@', shq(v.mf))
+    .replace('@THR@', shq(v.th)).replace('@RECORD@', v.rc ? '1' : '0')
+    .replace('@TAILSCALE@', v.ts ? '1' : '0');
+}
+
+const crcTable = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = crcTable[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
+  const d = new Date();
+  const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+    lh.setUint16(8, 0, true); lh.setUint16(10, time, true); lh.setUint16(12, date, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+    lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    parts.push(new Uint8Array(lh.buffer), name, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+    ch.setUint16(10, 0, true); ch.setUint16(12, time, true); ch.setUint16(14, date, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+    ch.setUint16(28, name.length, true); ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    offset += 30 + name.length + data.length;
+  }
+  const cdSize = central.reduce((s, p) => s + p.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], {type: 'application/zip'});
+}
+
+function save(name, blob) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function read() {
+  const n = id => String($(id).value).trim();
+  return {hs: n('hs') || 'RoverNet', hc: n('hc'), mf: n('mf'), th: n('th') || '0.4',
+    yo: $('yo').checked, rc: $('rc').checked, ts: $('ts').checked};
+}
+function check(v) {
+  const bad = [];
+  if (v.yo && !/^[\w.\-]+\.rpk$/.test(v.mf)) bad.push('model file must end in .rpk with no spaces');
+  if (isNaN(+v.th) || +v.th <= 0 || +v.th >= 1) bad.push('threshold must be between 0 and 1');
+  if (/[\r\n"`$\\]/.test(v.hs + v.hc)) bad.push('Wi-Fi names cannot contain " ` $ or \\');
+  return bad;
+}
+function show(list, v) {
+  const box = $('files'); box.innerHTML = '';
+  list.forEach(f => {
+    const row = document.createElement('div'); row.className = 'out';
+    const t = document.createElement('span'); t.textContent = f.name + '  (' + f.data.length + ' bytes)';
+    const b = document.createElement('button'); b.className = 'w'; b.textContent = 'Download';
+    b.onclick = () => save(f.name, new Blob([f.data]));
+    row.append(t, b); box.append(row);
+  });
+  $('res').style.display = 'block';
+  const haveModel = list.some(f => f.name === v.mf);
+  const s = ['Do the servo setup first: library built, all 12 servos given IDs (1-6 wheels, 7-10 steering, 11-12 camera).',
+    'Put every downloaded file in one folder on the Pi (USB stick or scp).'];
+  if (v.yo && !haveModel) s.push('Also put <b>' + esc(v.mf) + '</b> in that folder. This page does not have it.');
+  s.push('In that folder run: <b>bash setup.sh</b>. It builds the rover, makes the hotspot, asks for two passwords, and sets up start-at-boot.');
+  s.push('Put the wheels straight and the camera centered, then <b>sudo reboot</b>.');
+  s.push('Join the <b>' + esc(v.hs) + '</b> Wi-Fi and open <b>http://10.42.0.1:8080/</b>. Test with the wheels off the ground. Esc is E-STOP.');
+  if (v.ts) s.push('Tailscale: log in with the link it printed, then in the Tailscale admin page allow HTTPS and Funnel for the Pi and turn off key expiry.');
+  $('steps').innerHTML = s.map(x => '<li>' + x + '</li>').join('');
+  $('next').style.display = 'block';
+}
+$('go').onclick = async () => {
+  const v = read(), bad = check(v);
+  if (bad.length) { $('st').textContent = bad[0]; return; }
+  if (tplCpp === null || tplPy === null) { $('fb').style.display = 'block'; $('st').textContent = 'templates not loaded'; return; }
+  $('st').textContent = '';
+  const enc = new TextEncoder();
+  outputs = [
+    {name: 'setup.sh', data: enc.encode(makeSetup($('tpl-setup').textContent, v))},
+    {name: 'rover.cpp', data: tplCpp},
+    {name: 'rover_cam.py', data: tplPy}
+  ];
+  if (v.yo) { try { outputs.push({name: v.mf, data: await grab(v.mf)}); } catch (e) {} }
+  show(outputs, v);
+};
+$('zip').onclick = () => { if (outputs.length) save('rover-files.zip', makeZip(outputs)); };
+const readFile = (el, set) => el.onchange = () => { const f = el.files[0]; if (f) f.arrayBuffer().then(b => { set(new Uint8Array(b)); $('st').textContent = 'loaded ' + f.name; }); };
+readFile($('f1'), t => tplCpp = t); readFile($('f2'), t => tplPy = t);
+</script>
+</body>
+</html>

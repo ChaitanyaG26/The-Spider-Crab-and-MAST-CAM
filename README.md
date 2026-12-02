@@ -27,9 +27,9 @@ Okay, before we get started, let's get a few hero renders out of the way.
 <img width="900" height="641" alt="image" src="https://github.com/user-attachments/assets/5e02f464-8cb5-4562-817a-8b53bcaf70d9" />
 <img width="811" height="653" alt="image" src="https://github.com/user-attachments/assets/907d392b-3f84-469b-9ffb-63fdbcba52d7" />
 
-[You may find the final assembly here.](https://cad.onshape.com/documents/4276ee27674d5cd4437829d8/w/b68ed14a30814a824c43fb7e/e/30365733099079a1b69868d1?renderMode=0&uiState=6a78f4664b6102bbb3720076)
+## [You may find the final assembly here.](https://cad.onshape.com/documents/4276ee27674d5cd4437829d8/w/b68ed14a30814a824c43fb7e/e/30365733099079a1b69868d1?renderMode=0&uiState=6a78f4664b6102bbb3720076)
 
-### IRL:
+### Real-Life Build:
 <img width="692" height="922" alt="image" src="https://github.com/user-attachments/assets/04de5a75-e204-4b6f-b3b3-4e5b014c20b3" />
 <img width="958" height="718" alt="image" src="https://github.com/user-attachments/assets/85cbbd08-26fb-4de1-94d9-610d2adb584a" />
 <img width="692" height="922" alt="image" src="https://github.com/user-attachments/assets/5cf0ae87-1fed-435f-b768-670c26b604c4" />

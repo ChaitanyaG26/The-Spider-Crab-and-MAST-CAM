@@ -327,7 +327,7 @@ bash setup.sh
 This should print from `== 1/7` to `== 7/7` to build the rover's code framework.
 
 If you ticked Tailscale:
-You should have recieved a link at step 7/7.
+You should have received a link at step 7/7.
 If you did not, run `sudo tailscale up`.
 If you did, open that link and log into a Tailscale account. Turn on HTTPS certificates (in DNS settings and allow Funnel). Turn off key expiry (three dots), and then run into the Pi's command prompt:
 ```

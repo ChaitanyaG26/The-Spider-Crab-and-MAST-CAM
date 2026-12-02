@@ -41,7 +41,6 @@ Or, alternatively, here it is below:
 
 | Quantity | Item | Description | Source | Cost |
 | :--- | :---: | :---: | :---: | ---: |
-| 24 | [JST 3-Pin to Male](https://www.adafruit.com/product/3893) | Allows for power-injection to the Feetech servos. | Adafruit |  $30.00  |
 | 3 | [US-100 Ultrasonic Sensor](https://www.adafruit.com/product/4019) | Allows the rover to navigate terrain/avoid objects. | |  $20.85  |
 | 1 | [Pi Camera Cable, 500mm](https://www.adafruit.com/product/5820) | Allows the camera module to freely move. | |  $2.50  |
 | 1 | [Raspberry Pi AI Camera*](https://www.adafruit.com/product/6009) | Allows the rover to have object detection/recognition capabilities. | |  $77.00  |
@@ -56,6 +55,7 @@ Or, alternatively, here it is below:
 | 1 | [USB-C/Screw Terminal](https://www.aliexpress.us/item/3256812221028465.html?spm=a2g0o.order_list.order_list_main.11.4d5c18021PISjv&gatewayAdapt=glo2usa) | Necessary to provide the RPi power through bare wires. | |  $1.77  |
 | 2 | [1M, 12AWG Wire](https://www.aliexpress.us/item/3256808222999562.html?spm=a2g0o.order_list.order_list_main.5.4d5c18021PISjv&gatewayAdapt=glo2usa) | Facilitates an electrical connection across parts. | |  $10.86  |
 | 1 | [RPi 5, Active Cooler](https://www.amazon.com/dp/B0CW164TCW?ref_=ppx_hzod_title_dt_b_fed_asin_title_0_0) | Allows for smooth Pi operation, prevents overheating. | Amazon |  $9.90  |
+| 1 | [100ft, 16AWG Wire](https://www.amazon.com/dp/B0B49TQZHV?ref_=cm_sw_r_cp_ud_dp_SFZWV59PN3Q5E3WYXCHM) | Used for power-injection. A lot is needed to keep slack. | Amazon |  $12.99  |
 | 1 | [12V/30A Daiertek Switch](https://www.amazon.com/dp/B0FL6B75PM?ref_=ppx_hzod_title_dt_b_fed_asin_title_1_0) | A manual power switch for the rover. | |  $29.99  |
 | 1 | [20A ANL Fuse](https://www.amazon.com/dp/B01LXQWZ7L?ref_=ppx_hzod_title_dt_b_fed_asin_title_1_1) | Protects electronics downstream. | |  $12.99  |
 | 1 | [VK-162 GPS](https://www.amazon.com/dp/B078Y52FGQ?ref_=ppx_hzod_title_dt_b_fed_asin_title_1_2) | Allows the Raspberry Pi to navigate via GPS. | |  $18.98  |
@@ -80,11 +80,11 @@ Or, alternatively, here it is below:
 *Note that for funding purposes, since the Pi and the AI camera are overkill, you can try getting a Pi 4/normal camera module 3 for these. The total cost with these instead would be $994.97ish (which, depending on the version/website you look at, is under $1k!!), and excluding the Pi 5/AI camera is $894.97.
 
 Recommended additional common supplies (double-check you have these):
-1. An official raspberry pi 5 power supply (27W).
+1. An official Raspberry Pi 5 power supply (27W).
 2. A 12V power supply (preferably 2-3A or less) with a DC5521 power jack.
 3. USB to USB-C cable (or a USB to a USB-C female port, and then a USB-C to a USB-C).
 4. Micro-HDMI to HDMI cable (this is HIGHLY recommended for setup, because a monitor makes everything easier, although THEORETICALLY you could set up the Pi completely headlessly via SSH).
-5. Tape/ruler/marker/etc (these are helpful in construction).
+5. Tape (masking is probably best)/ruler/Sharpie/etc. (these are helpful in construction).
 
 [To be updated as the build proceeds].
 

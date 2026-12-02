@@ -1,3 +1,10 @@
+# Table of Contents:
+- [The "Mechanical" Side of Things](#the-mechanical-side-of-things)
+- [The "Electrical" Side of Things](#the-electrical-side-of-things)
+- [Code Creation Tool](#code-creation-tool)
+- [A Back-Up Code Set-Up Guide](#a-back-up-code-set-up-guide)
+- [In Case Of Breakage](#in-case-of-breakage)
+
 ## Physical Assembly:
 ### The "Mechanical" Side of Things
 If you lay out all of the parts for the build, you should have something like this. Yes, a bunch of parts (and a pretty daunting assembly), but I assure you nothing is absolutely impossible (although it does get frustrating at times).
@@ -289,10 +296,57 @@ Now, you'll see that the wiring is pretty messy (you've seen it across multiple 
 After you are done, you may connect the Camera cable to the AI Camera and the Raspberry Pi. Your build is now done! All you have to do now is set up the code.
 
 ## Continuing the Code:
-### Code Creation Tool (To be added)
-***WORK ON THIS NOW***
+### Code Creation Tool
+ON YOUR PI, [Open the link to the setup tool.](https://chaitanyag26.github.io/The-Spider-Crab-and-MAST-CAM/); YOU WILL BE DOWNLOADING THESE FILES DIRECTLY ONTO YOUR PI.
+Fill in the boxes as appropriate:
+1. Hotspot name is the name the Pi's hotspot will be called. Leave it as "RoverNet."
+2. Home Wi-Fi connection: if your Pi is currently connected to your desired network, LEAVE THIS BLANK (it'll find the name itself). Otherwise, set the network you want.
 
-### IN CASE THE TOOL DOESN'T WORK
+Find your home connection name and connect to it. You want to use the Pi's exact Wi-Fi name. You should run:
+```
+sudo nmcli device wifi connect "<YOUR-WIFI-NAME>" password "<YOUR-WIFI-PASSWORD>"
+nmcli -t -f NAME,TYPE connection show
+```
+Where the line ending in 802-11-wireless is the Wi-Fi name the Pi stores YOUR HOME NETWORK AS. You can type this into the tool (or simply leave it blank and remain connected to your Wi-Fi).
+
+3. Use YOLO model (the checkbox): ticking it means it has better object detection.
+4. Model file (the .rpk file's name, as it was saved): you can keep this as the default if you are downloading the .rpk file from the website.
+5. Detection threshold: the confidence threshold of a detected object for the program to make a bounding box around its contours (0.4 is a good start).
+6. Record video on boot: leave checked if you want to be able to save the full video of a previous run (preferably to watch it later).
+7. Install Tailscale: if you want your rover to be able to stream outside your house.
+
+**PRESS** MAKE FILES. Download the files ONE at a time.
+Run: `cd ~/Downloads && mv setup.sh rover.cpp rover_cam.py imx500_network_yolo11n_pp.rpk ~/rover-files/`
+
+Then run:
+```
+cd ~/rover-files
+bash setup.sh
+```
+
+This should print from `== 1/7` to `== 7/7` to build the rover's code framework.
+
+If you ticked Tailscale:
+You should have recieved a link at step 7/7.
+If you did not, run `sudo tailscale up`.
+If you did, open that link and log into a Tailscale account. Turn on HTTPS certificates (in DNS settings and allow Funnel). Turn off key expiry (three dots), and then run into the Pi's command prompt:
+```
+sudo tailscale funnel --bg 8080
+tailscale funnel status
+```
+
+When you're done, run `sudo reboot`.
+
+```
+sudo apt install -y ffmpeg
+ffmpeg -f image2pipe -framerate 10 -c:v mjpeg -i ~/rover-recordings/<FILE-NAME>.mjpg -c:v libx264 -pix_fmt yuv420p ~/rover-video.mp4
+```
+
+The frames are saved at a certain quality, keeping the three newest videos as MJPGs. MJPG files are really cool (collections of JPGs, hence the name *M*otion JPG) but are very annoying to work with. Run the aforementioned code, with the file name of the mjpg you want to convert to an mp4, as appropriate.
+
+If this worked, I'm happy for you! The rover is done! Read a quick manual of a possible fix, and yes, this guide is over (you may skip the following section to [In Case Of Breakage](#in-case-of-breakage), since the next section is a redundant set-up guide in case *THIS* fails). If this did NOT work, shoot me an email (my contact information is at the bottom of this page, tell me the error, and move to the next section): good luck!
+
+### A Back-Up Code Set-Up Guide
 Okay, you should have run the electronics setup already (that's been linked above countless times). All we have to do now is set up what we call rover.cpp and rover_cam.py.
 
 Now, you can note that in the PROGRAMS section of this project, I do have versions of these files, but they are set with some specific inputs that are specific to MY VERSION of the Rover (think precisely something like the network the Rover defaults to, or the exact USB-C ports being used, etc.). Now, I will describe how to change the code manually to set this up if the tool above doesn't function or hasn't been added yet. If THIS doesn't work either, then you may refer to my contact information at the bottom and tell me (I should be able to help); or probably just use some Artificial Intelligence (which I'm sure gets the gist of my relatively "primitive" code setup).
@@ -563,7 +617,7 @@ The rover can be altered to have more things happen on boot. Run `sudo systemctl
 10. `--link-timeout SECONDS` determines the amount of time until the autonomous driving stops without the page checking back on its condition (note that 10 is the default SECONDS; 0 would turn this off completely)
 11. `--home-retry SECONDS` determines the period of time that elapses while being on the hotspot since the last check to connect back to the home WiFi (if the web app is NOT in use, since reconnecting would turn the webstream off temporarily).
 
-## In Case The Rover Breaks:
+## In Case Of Breakage
 Now, in my case, the rover actually had its central shafts (the ones that mediate the connection between the chassis and the rocker-bogie) broken after the backflipping/rolling down a hill incident (don't worry, the wiring remained intact). This was a relatively basic fix (it only costs like 10-15 grams of filament to reprint the central shafts), and the key feature of the damage was that the chassis "broke" (ie, the shaft for the differential bar of the chassis broke).
 
 Now, the way this works is, you can simply get some large screw (there isn't really a need for a nut), a drill (I used a titanium drill bit, which worked incredibly well, although I assume this was probably slightly overkill), and drill a hole; then screw the screw in.

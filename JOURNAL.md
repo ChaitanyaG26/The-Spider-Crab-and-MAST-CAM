@@ -1,7 +1,28 @@
 # DISCLAIMER: I AM NOT DOUBLE-DIPPING. I REMOVED MY PROJECT FROM FORGE. I AM TRANSFERRING TO EXPEDITION FOR MY BUILD REVIEW.
 
-## Table of Contents:
-- [Sept 19, Lapse 1](#sept-19-lapse-1-total-5h19m)
+## Table of Contents... Total Journaled Time: 77h33m
+- [Sept 19, Lapse 1](#sept-19-lapse-1-total-5h19m): 5h 19m
+- [Sept 20, Lapse 2](#sept-20-lapse-2-total-7h5m) : 7h 5m
+- [Sept 21, Lapse 3](#sept-21-lapse-3-total-2h47m--30m-unlapsed) : 3h 17m
+- [Sept 22, Lapse 4](#sept-22-lapse-4-total-1h-31m) : 1h 31m
+- [Oct 1, Lapse 5](#oct-1-lapse-5-total-6h6m--30m-unlapsed) : 6h 36m
+- [Oct 2, Lapse 6](#oct-2-lapse-6-total-3h25m) : 3h 25m
+- [Oct 3, Lapse 7](#oct-3-lapse-7-total-2h22m--1h-unlapsed) : 3h 22m
+- [Oct 4, Lapse 8](#oct-4-lapse-8-total-2h36m) : 2h 36m
+- [Oct 10, UNLAPSED](#oct-10-unlapsed-7h) : 7h
+- [Oct 11, UNLAPSED](#oct-11-unlapsed-6h) : 6h
+- [Oct 17, UNLAPSED](#oct-17-unlapsed-7h) : 7h
+- [Oct 18, Lapse 9](#oct-18-lapse-9-total-1h11m) : 1h 11m
+- [Oct 18, Lapse 10](#oct-18-lapse-10-total-31m) : 31m
+- [Oct 19, Lapse 11](#oct-19-lapse-11-total-3h36m) : 3h 36m
+- [Oct 20, Lapse 12](#oct-20-lapse-12-total-1h51m) : 1h 51m
+- [Oct 21, Lapse 13](#oct-21-lapse-13-total-1h27m) : 1h 27m
+- [Oct 31, Lapse 14](#oct-31-lapse-14-total-1h26m) : 1h 26m
+- [Nov 30, Lapse 15](#nov-30-lapse-15-total-3h49m) : 3h 49m
+- [Dec 1, Lapse 16](#dec-1-lapse-16-total-4h24m) : 4h 24m
+- [Dec 2, Lapse 17](#dec-2-lapse-17-total-3h7m) : 3h 7m
+- [Dec 6, Lapse 18](#dec-6-lapse-18-total-3h) : 3h
+- [A NOTE TO MY REVIEWER](#a-note-to-my-reviewer)
 
 # Sept 19, [Lapse 1](https://lapse.hackclub.com/timelapse/KHydcj1xpkp-): total 5h19m
 ## Sept 19 - 1 hour (Part 1 of [Lapse 1](https://lapse.hackclub.com/timelapse/KHydcj1xpkp-), total 5h19m)
@@ -120,7 +141,7 @@ Nothing really surprising, just me reversing what I did to set it up initially, 
 So, essentially, what I said I'd do: attach the arms directly to the rocker-bogie/swerve-drive WITH the swerve-drive servos, setting up each side of the rocker-bogie with the ARMS already in place, so I could add the wheels to the arms and then the rocker-bogie to the chassis/shaft.
 And once I did those next steps, I should be (basically) done with the MECHANICAL side of the assembly!
 
-# Sept 21, [Lapse 3](https://lapse.hackclub.com/timelapse/wIHvWq9FIEPB): 2h47m + 30m UNLAPSED
+# Sept 21, [Lapse 3](https://lapse.hackclub.com/timelapse/wIHvWq9FIEPB): total 2h47m + 30m UNLAPSED
 ## Sept 21 - 1 hour (Part 1 of [Lapse 3](https://lapse.hackclub.com/timelapse/wIHvWq9FIEPB), total 2h47m)
 I started off the lapse by making the FINAL wheel (this was the wheel whose images are in my GitHub): one of my build's parts fell out during shipping, and as a result, I had to get a friend to print me something. He printed it in ABS Gray (where the rest of my build was ASA Black), but I am thankful for his help regardless. He is credited on my GitHub README docs.
 
@@ -160,7 +181,7 @@ By the end of this Sept. 21 lapse, I had finished the ROCKER side of things.
 
 So, all I had left was the BOGIE and assembling everything actually ONTO the rover...
 
-# Sept 22, [Lapse 4](https://lapse.hackclub.com/timelapse/HVfiyHIM12HM): 1h31m
+# Sept 22, [Lapse 4](https://lapse.hackclub.com/timelapse/HVfiyHIM12HM): total 1h31m
 ## Sept 22 - 1 hour, 31 minutes (Part 1 - and FINAL PART - of [Lapse 4](https://lapse.hackclub.com/timelapse/HVfiyHIM12HM), total 1h31m)
 Now, THIS lapse was me coaxing the wheels ONTO the arm and thus the rocker-bogie. This was UNFATHOMABLY harder than the former issue, primarily because NONE of my screws and holes seemed to want to align for some reason (and this was with the ASA, which I was almost CERTAIN had all of its heat-set inserts placed properly and NOT at an angle).
 
@@ -172,7 +193,7 @@ I also redid the chassis and the rocker-bogie setup on each side (although I did
 
 So, essentially, all I had left to do was finalize the rocker-bogie by hooking up the differential bar... very nice, I know!
 
-# Oct 1, [Lapse 5](https://lapse.hackclub.com/timelapse/IqYCQ0TISdWm): 6h6m + 30m UNLAPSED
+# Oct 1, [Lapse 5](https://lapse.hackclub.com/timelapse/IqYCQ0TISdWm): total 6h6m + 30m UNLAPSED
 ## Oct 1 - 1 hour (Part 1 of [Lapse 5](https://lapse.hackclub.com/timelapse/IqYCQ0TISdWm), total 6h6m) + 30 minutes UNLAPSED
 Now, it appears I did a little bit of work off-camera: I finalized the wheels of the rover, and so everything was able to stand on its own!
 
@@ -233,7 +254,7 @@ That was before the buck converter; *below* is after.
 I attached a few more things *(primarily the Daiertek switch, WAGO lever nuts, and the buck converter I mentioned above)...
 This was just a continuation of the wiring (which I wouldn't be done with for a WHILE).
 
-# Oct 2, [Lapse 6](https://lapse.hackclub.com/timelapse/oNumUmpUWk9T): 3h25m
+# Oct 2, [Lapse 6](https://lapse.hackclub.com/timelapse/oNumUmpUWk9T): total 3h25m
 ## Oct 2 - 1 hour (Part 1 of [Lapse 6](https://lapse.hackclub.com/timelapse/oNumUmpUWk9T), total 3h25m)
 Mostly me continuing to wire the build. It is at THIS point that I began using 3M very often (the first aspect of this was me shifting the camera turret to be further forward - almost LEANING off the rover chassis - so that I would be able to feed a daisy-chain cable properly, and then me using the combination of a screw AND 3M to hold it in place).
 
@@ -263,7 +284,7 @@ This prepped me to... you guessed it, CONTINUE THE WIRING!
 It was at pretty much THIS point that I started actually "daisy-chaining" my servos. Each servo needs to connect to ANOTHER one, so I started making sure this was true with some tweezers (my arms were too thick to fit through the servo-adapter hole).
 You know how I talked about how annoying attaching the wires in the first place was? This was WAY more annoying and WAY harder... hence the time listed; this took FOREVER.
 
-# Oct 3, [Lapse 7](https://lapse.hackclub.com/timelapse/JrTJobJSQALM): 2h22m + 1h UNLAPSED
+# Oct 3, [Lapse 7](https://lapse.hackclub.com/timelapse/JrTJobJSQALM): total 2h22m + 1h UNLAPSED
 ## Oct 3 - 1 hour (Part 1 of [Lapse 7](https://lapse.hackclub.com/timelapse/JrTJobJSQALM), total 2h22m)
 
 <img width="398" height="354" alt="image" src="https://github.com/user-attachments/assets/5dc76f6e-47ab-4a63-97e9-dc4a223e229a" />
@@ -282,7 +303,7 @@ What I did was wire the Pi: specifically, the Ultrasonic cables (which are very 
 
 This prepped me to... you guessed it, FINISH THE WIRING!
 
-# Oct 4, [Lapse 8](https://lapse.hackclub.com/timelapse/X7ehcXGc2PlT): 2h36m
+# Oct 4, [Lapse 8](https://lapse.hackclub.com/timelapse/X7ehcXGc2PlT): total 2h36m
 ## Oct 4 - 1 hour (Part 1 of [Lapse 8](https://lapse.hackclub.com/timelapse/X7ehcXGc2PlT), total 2h36m) + 1h unlapsed
 Now, since I did daisy-chaining, I needed to do power injection. This was obviously not recorded because a flame next to VERY IMPORTANT SCHOOL ELECTRONICS (I recorded these on my Chromebook) is probably not the best idea.
 I also needed to get my dad to supervise me, and for obvious reasons (I live in a wood house and have NO INTEREST in burning it down), he did NOT want to be recorded. Hence the hour noted down here as UNLAPSED.
@@ -545,7 +566,7 @@ I finalized every function I wanted into the "first iteration" of the code by th
 
 This stage was me polishing up my code: I got a bit of help debugging with Artificial Intelligence, which I used to remove errors. I then edited the logic to reflect what I wanted and uploaded that as the final code to my GitHub, as listed above.
 
-# Oct 18, [Lapse 9](https://lapse.hackclub.com/timelapse/WqqfH6IPEjNz): 1h11m
+# Oct 18, [Lapse 9](https://lapse.hackclub.com/timelapse/WqqfH6IPEjNz): total 1h11m
 ## Oct 18 - 1 hour, 11 minutes (Part 1 - and FINAL PART - of [Lapse 9](https://lapse.hackclub.com/timelapse/WqqfH6IPEjNz), total 1h11m)
 Now, the main problem I encountered was that when I LIFTED up my rover, the wheels kind of flopped inwards; I attributed this to the crazy amount of clearance from the central shaft attached to the chassis and the rocker-bogie. To kind of "stabilize" the build, preventing the wheels from going "inwards" or being misaligned, I designed the stabilizer parts.
 
@@ -558,7 +579,7 @@ I also realized I had made an oversight: my GPS needs to be in an open environme
 
 I know, it's very cool. :) I organized everything into a build plate, sliced it, and began planning which friend I'd ask to print it... So now, all I had to do was make an assembly in Onshape!
 
-# Oct 18, [Lapse 10](https://lapse.hackclub.com/timelapse/SnEMy7NDRIwx): 31m
+# Oct 18, [Lapse 10](https://lapse.hackclub.com/timelapse/SnEMy7NDRIwx): total 31m
 ## Oct 18 - 31 minutes (Part 1 - and FINAL PART - of [Lapse 10](https://lapse.hackclub.com/timelapse/SnEMy7NDRIwx), total 31m)
 Now, I knew I made my GitHub INCLUDE my assembly: given that I was going to add these parts, I decided to finalize my assembly to have these extra parts too (and furthermore, I might as well add their STEP file ONTO the build, updating it as I feel necessary).
 
@@ -566,7 +587,7 @@ Now, I knew I made my GitHub INCLUDE my assembly: given that I was going to add 
 
 But it worked! And I knew all I'd have to do was just wait to get those parts and set up, and I'd be able to start testing the code. :)
 
-# Oct 19, [Lapse 11](https://lapse.hackclub.com/timelapse/eNgqukm4fHLD): 3h36m
+# Oct 19, [Lapse 11](https://lapse.hackclub.com/timelapse/eNgqukm4fHLD): total 3h36m
 ## Oct 19 - 1 hour (Part 1 of [Lapse 11](https://lapse.hackclub.com/timelapse/eNgqukm4fHLD), total 3h36m)
 I figured, since I was already doing the rover and dealing with the assembly, I should just make a Blender render of my project! And so, I set out on this daunting quest for software I do NOT know at all.
 
@@ -600,7 +621,7 @@ I considered using an image as the background, so it would look like the rover w
 However, I spent most of my time on this lapse messing around with the lighting again... and seeing if I could make a wooden floor (and failing MISERABLY at it).
 I was basically just waiting to get my parts so I could begin finalizing assembly...
 
-# Oct 20, [Lapse 12](https://lapse.hackclub.com/timelapse/KsB5FvfPH2Ca): 1h51m
+# Oct 20, [Lapse 12](https://lapse.hackclub.com/timelapse/KsB5FvfPH2Ca): total 1h51m
 ## Oct 20 - 1 hour (Part 1 of [Lapse 12](https://lapse.hackclub.com/timelapse/KsB5FvfPH2Ca), total 1h51m)
 Then, I began to attach the new parts in this lapse!
 
@@ -618,7 +639,7 @@ I, meanwhile, began working on the back-extender:
 I added the 3M I designed the hole for and ended up putting the VK-162 where it belonged in its new home. :) Very nice, I know!
 Now, the last part of the blender here was really rendering the texture, and then beginning to MOVE THE PARTS as one might expect for an actual exploded view on Onshape (something I am VERY familiar with)... this was to be the next part of the build...
 
-# Oct 21, [Lapse 13](https://lapse.hackclub.com/timelapse/Ied4eI9Ijr98): 1h27m
+# Oct 21, [Lapse 13](https://lapse.hackclub.com/timelapse/Ied4eI9Ijr98): total 1h27m
 ## Oct 21 - 1 hour, 27 minutes (Part 1 - and FINAL PART - of [Lapse 13](https://lapse.hackclub.com/timelapse/Ied4eI9Ijr98), total 1h27m)
 Now, the last part of the blender here was really rendering the texture, and then beginning to MOVE THE PARTS as one might expect for an actual exploded view on Onshape (something I am VERY familiar with).
 
@@ -630,7 +651,7 @@ I must admit, however, the keybinds HERE were slightly annoying (and the fact th
 
 And, so, the rendered video was complete...
 
-# Oct 31, [Lapse 14](https://lapse.hackclub.com/timelapse/kM1gJ4WQXx_4): 1h26m
+# Oct 31, [Lapse 14](https://lapse.hackclub.com/timelapse/kM1gJ4WQXx_4): total 1h26m
 ## Oct 31 - 1 hour, 26 minutes (Part 1 - and FINAL PART - of [Lapse 14](https://lapse.hackclub.com/timelapse/kM1gJ4WQXx_4), total 1h26m)
 In one of my previous journals, I mentioned the code.md documentation I wrote. I actually quoted material from it. This was basically my guide to help anybody who's new kind of understand what I built and how they might be able to change it for their own purposes.
 I'm a pretty lazy programmer, so whenever I take stuff, I don't really document it with comments (I think this is primarily because I'm kind of verbose with comments and just don't treat them well in general); so I tried to mend this rift between "programmer" and "user".
@@ -641,7 +662,7 @@ The process was pretty dull. It was mostly me switching between the code and the
 Here's how editing the MD file looked!
 Now, of course, this was not as time-consuming as you might expect for such long code, and I did take a few shortcuts (skipping some of the less important functions), but my guide is still incredibly thorough.
 
-# Nov 30, [Lapse 15](https://lapse.hackclub.com/timelapse/BUr8D6byAg9l): 3h49m
+# Nov 30, [Lapse 15](https://lapse.hackclub.com/timelapse/BUr8D6byAg9l): total 3h49m
 Afterwards, I started making the instructions for the assembly.md tab on my GitHub! Now, while I was building everything, I had ENOUGH sense to know what to take photos of; as a result, for the most part, I actually did have the photos to go alongside my descriptions for the VAST majority of things (everything except coding for the same reason I didn't lapse it, although I did take a few videos of the wheels spinning!), so it was mostly me copying/pasting them, reflecting on the building process and how it was put together, referring back to my assembly to ensure I wasn't misremembering something.
 
 ## Nov 30 - 1 hour, 24 minutes (Part 1 of [Lapse 14](https://lapse.hackclub.com/timelapse/kM1gJ4WQXx_4), total 3h49m)
@@ -671,7 +692,7 @@ Now, this is a VERY important point to bring up: while testing, my rover actuall
 See that above? Pretty bad; I had to replace the shaft for the differential bar with a SCREW. Yeah, I know. :(
 Now, I had recently managed to FIX that mess (off-camera, I was kind of too embarrassed to show the rebuilding process because I had to resort to drilling, and it was REALLY ugly). So, I knew if that sort of abysmal damage/breakage occurred, what someone would have to do, and so I added that as the final part of my guide.
 
-# Dec 1, [Lapse 16](https://lapse.hackclub.com/timelapse/iDytC6RP_yjR): 4h24m
+# Dec 1, [Lapse 16](https://lapse.hackclub.com/timelapse/iDytC6RP_yjR): total 4h24m
 ## Dec 1 - 1 hour (Part 1 of [Lapse 16](https://lapse.hackclub.com/timelapse/iDytC6RP_yjR), total 4h24m)
 I started off by writing the entire coding guide (the basic one, at least, that went step-by-step through all the things someone would have to do).
 
@@ -703,7 +724,7 @@ And I reverted back to working on GitHub Pages, which I have A LOT of experience
 
 And of course, I sliced the EXTRAS file after adding it and updated printing.md.
 
-# Dec 2, [Lapse 17](https://lapse.hackclub.com/timelapse/nMU2HqhWNblo): 3h7m
+# Dec 2, [Lapse 17](https://lapse.hackclub.com/timelapse/nMU2HqhWNblo): total 3h7m
 So I initially meant for my project to be on Forge. So, this was me documenting my time on Forge.
 
 ## Dec 2 - 1 hour (Part 1 of [Lapse 17](https://lapse.hackclub.com/timelapse/nMU2HqhWNblo), total 3h7m)
@@ -725,7 +746,7 @@ Continuing my Forge journaling. Again, just going through all of my lapses.
 Finalizing my Forge journaling...
 # I AM NOT DOUBLE-DIPPING. I REMOVED MY PROJECT FROM FORGE.
 
-# Dec 6, [Lapse 18](https://lapse.hackclub.com/timelapse/VSzMqF4tvzM1): 3h
+# Dec 6, [Lapse 18](https://lapse.hackclub.com/timelapse/VSzMqF4tvzM1): total 3h
 So, how did I remove my project? Well I transfered my Forge journals here, onto JOURNAL.md. And added detail to last every hour. Took screenshots from my lapses to record what I was doing at specific increments in time. And, prepping my project for a review on Expedition!
 
 ## Dec 6 - 1 hour (Part 1 of [Lapse 18](https://lapse.hackclub.com/timelapse/VSzMqF4tvzM1), total 3h)

@@ -1,7 +1,7 @@
 # DISCLAIMER: I AM NOT DOUBLE-DIPPING. I REMOVED MY PROJECT FROM FORGE. I AM TRANSFERRING TO EXPEDITION FOR MY BUILD REVIEW.
 
 ## Table of Contents:
-***TO BE UPDATED***
+- [Sept 19, Lapse 1](#sept-19-lapse-1-total-5h19m)
 
 # Sept 19, [Lapse 1](https://lapse.hackclub.com/timelapse/KHydcj1xpkp-): total 5h19m
 ## Sept 19 - 1 hour (Part 1 of [Lapse 1](https://lapse.hackclub.com/timelapse/KHydcj1xpkp-), total 5h19m)

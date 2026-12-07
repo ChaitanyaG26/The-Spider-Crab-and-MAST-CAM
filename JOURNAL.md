@@ -4,7 +4,7 @@
 - [Sept 19, Lapse 1](#sept-19-lapse-1-total-5h19m): 5h 19m
 - [Sept 20, Lapse 2](#sept-20-lapse-2-total-7h5m) : 7h 5m
 - [Sept 21, Lapse 3](#sept-21-lapse-3-total-2h47m--30m-unlapsed) : 3h 17m
-- [Sept 22, Lapse 4](#sept-22-lapse-4-total-1h-31m) : 1h 31m
+- [Sept 22, Lapse 4](#sept-22-lapse-4-total-1h31m) : 1h 31m
 - [Oct 1, Lapse 5](#oct-1-lapse-5-total-6h6m--30m-unlapsed) : 6h 36m
 - [Oct 2, Lapse 6](#oct-2-lapse-6-total-3h25m) : 3h 25m
 - [Oct 3, Lapse 7](#oct-3-lapse-7-total-2h22m--1h-unlapsed) : 3h 22m
@@ -775,7 +775,7 @@ Made my lapses public.
 
 And finished journaling.
 
-# A NOT TO MY REVIEWER:
+# A NOTE TO MY REVIEWER:
 My GitHub is organized but kind of daunting to search through. I have multiple tabs for instructions. For example:
 [Printing Instructions](https://github.com/ChaitanyaG26/The-Spider-Crab-and-MAST-CAM/blob/main/docs/printing.md)
 [Electronics Instructions](https://github.com/ChaitanyaG26/The-Spider-Crab-and-MAST-CAM/blob/main/docs/electronics-setup.md)

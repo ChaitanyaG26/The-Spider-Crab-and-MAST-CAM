@@ -1,5 +1,5 @@
 # The Spider-Crab and MAST-CAM
-### [Demo Video](https://drive.google.com/file/d/1zbKALSbbVacVr27Khd8NQruFZpJnuobr/view?usp=sharing)
+### [Demo Video](https://www.youtube.com/shorts/cnpG-NKfUwo)
 
 A rover (rough "Perseverance-replica") equipped with rocker-bogie (with a differential bar) suspension, capable of object detection + avoidance (with the RPi AI camera/US-100 sensors), remote control, and autonomous travel (with an onboard GPS). __THERE IS NO PCB ON THIS BUILD. IT IS SOLDERLESS.__ Modeled around the STS-3215 servo. (Special thanks here to Logan Wheatcroft for helping me spell "attach" and getting this project reviewed, and yes, his research project IS real despite what he may say, of course SWN from Print Legion for printing everything alongside Noah Walsh for printing a few last-ditch parts, and my brother -- who "singlehandedly got my project reviewed").
 
